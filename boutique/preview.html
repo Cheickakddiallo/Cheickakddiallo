@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/local.css"><link rel="stylesheet" href="shop.css">
+<style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:20px;padding:20px;width:2100px}.w{position:relative;width:390px;height:844px}</style>
+<script src="shop.js"></script></head><body>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const s=[Shop.home(),Shop.product(false),Shop.checkout('om'),Shop.pay(11,false),Shop.processing(40),Shop.success(1),Shop.merchant(true),Shop.avant(5)];
+s.forEach(h=>{const w=document.createElement('div');w.className='w';w.innerHTML='<div class="screen">'+h+'</div>';document.body.appendChild(w)});
+});
+</script></body></html>

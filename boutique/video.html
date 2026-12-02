@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/local.css">
+<link rel="stylesheet" href="shop.css">
+<script src="shop.js"></script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1530}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;
+  background:radial-gradient(120% 80% at 50% 45%,#1c2d63 0%,#111d44 50%,#0a1230 100%)}
+#arcs{position:absolute;inset:0}
+.cap{position:absolute;left:60px;right:60px;top:290px;text-align:center;color:#fff;font-weight:800;font-size:74px;line-height:1.1;letter-spacing:-.5px;opacity:0}
+.cap em{font-style:normal;color:#e0bd6a}
+#phoneWrap{position:absolute;left:50%;top:585px;width:516px;height:1083px;margin-left:-258px}
+#phone{position:absolute;inset:0;border-radius:72px;background:#0d0d0f;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 2px #3a3a40,inset 0 0 0 2px #26262b}
+#screenBox{position:absolute;left:14px;top:14px;width:488px;height:1055px;border-radius:58px;overflow:hidden;background:#faf6ef}
+#scaler{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;transform:scale(1.2513)}
+.layer{position:absolute;inset:0}
+#island{position:absolute;left:50%;top:26px;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:20px;z-index:20}
+#tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:30;opacity:0}
+#ring{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.95);z-index:29;opacity:0}
+#notif{position:absolute;left:10px;right:10px;top:-140px;z-index:25;background:rgba(245,242,238,.97);border-radius:22px;padding:13px 14px;display:flex;gap:11px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Inter;color:#111}
+#notif .ni{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#e3c27a,#9c7a34);color:#2b1a10;font:700 19px 'Playfair Display';display:grid;place-items:center;flex:none}
+#notif small{color:#666;font-size:11.5px;display:flex;justify-content:space-between;width:100%}
+#notif b{display:block;font-size:14px;margin:2px 0}
+#notif span{font-size:13px;color:#333}
+#wipe{position:absolute;inset:0;z-index:40;background:linear-gradient(100deg,#e0bd6a,#b8893b);transform:translateX(-110%)}
+#end{position:absolute;inset:0;z-index:50;opacity:0;background:radial-gradient(110% 70% at 50% 40%,#1c2d63 0%,#0e1838 60%,#08102a 100%);color:#fff;text-align:center}
+#end .elogo{position:absolute;top:400px;left:0;right:0;font-weight:500;font-size:96px;letter-spacing:14px;padding-left:14px}
+#end .elogo i{font-style:normal;background:linear-gradient(135deg,#fff 0 48%,#c9a85f 52%);-webkit-background-clip:text;color:transparent}
+#end .sub{position:absolute;top:530px;left:0;right:0;font-weight:700;font-size:30px;letter-spacing:12px;color:#d8b763;padding-left:12px}
+#end .hl{position:absolute;top:690px;left:80px;right:80px;font-weight:800;font-size:70px;line-height:1.12}
+#end .hl em{font-style:normal;color:#e0bd6a}
+#end ul{position:absolute;top:960px;left:190px;right:120px;list-style:none;padding:0;margin:0;text-align:left;font:600 36px Inter;color:#e8ebf5}
+#end li{margin:0 0 30px;display:flex;align-items:center;gap:24px}
+#end li b{flex:none;width:50px;height:50px;border-radius:50%;background:#e0bd6a;color:#0e1838;display:grid;place-items:center;font-size:30px}
+#end .cta{position:absolute;top:1270px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(180deg,#ecd08a,#c9a24f);color:#0e1838;font-weight:800;font-size:46px;padding:34px 60px;border-radius:80px;box-shadow:0 20px 50px rgba(201,162,79,.35)}
+#end .cta2{position:absolute;top:1420px;left:0;right:0;font:500 30px Inter;color:#b9c1d9}
+#end .foot{position:absolute;top:1560px;left:0;right:0;font:500 24px Inter;color:#7d87a6}
+</style></head>
+<body><div id="stage">
+<svg id="arcs" viewBox="0 0 1080 1920"><g fill="none" stroke-linecap="round">
+  <path id="a1" d="M-200 1500 Q 540 900 1300 1250" stroke="#c9a24f" stroke-opacity=".35" stroke-width="5"/>
+  <path id="a2" d="M-200 1560 Q 560 1000 1300 1330" stroke="#8d97b5" stroke-opacity=".25" stroke-width="3"/>
+  <path d="M700 -100 Q 1300 300 900 900" stroke="#c9a24f" stroke-opacity=".12" stroke-width="3"/></g></svg>
+<div id="caps"></div>
+<div id="phoneWrap"><div id="phone"><div id="screenBox"><div id="scaler">
+  <div class="layer" id="L0"></div><div class="layer" id="L1"></div>
+  <div id="notif"><span class="ni">S</span><div style="flex:1"><small><span>SANU BOUTIQUE</span><span>maintenant</span></small><b>Nouvelle commande payée 💰</b><span>Aminata K. · 13 500 FCFA · Orange Money</span></div></div>
+  <div id="ring"></div><div id="tap"></div>
+</div><div id="island"></div><div id="wipe"></div></div></div></div>
+<div id="end"></div>
+</div>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'paiement';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// Points de tap (coordonnées écran 390x844)
+const P = { card: [113, 470], cardScrolled: [113, 250], add: [195, 798], om: [195, 362], cont: [195, 798], payBtn: [195, 798] };
+
+const CONF = {
+  paiement: {
+    dur: 23,
+    caps: [
+      [0.0, 2.8, 'Encore une commande<br><em>annulée</em> à la livraison ?'],
+      [2.8, 7.4, 'Avec votre boutique,<br>le client <em>commande</em>…'],
+      [7.4, 11.6, '…et <em>paie</em> en Orange Money<br>ou Moov Money.'],
+      [11.6, 14.0, '<em>Payé.</em><br>Avant même la livraison.'],
+      [14.0, 17.5, 'Vous recevez la commande<br><em>déjà payée.</em>'],
+    ],
+    scenes: [
+      [0.0, t => ['home', Shop.home()], t => -lerp(0, 60, ease((t - 0.8) / 1.4))],
+      [3.0, t => t < 4.6 ? ['p0', Shop.product(false)] : ['p1', Shop.product(true)]],
+      [5.2, t => t < 6.45 ? ['c0', Shop.checkout(null)] : ['c1', Shop.checkout('om')]],
+      [7.6, t => { const n = Math.floor(clamp((t - 7.9) / 1.1) * 11); const pr = t > 9.6 && t < 9.85; return ['pay' + n + pr, Shop.pay(n, pr)]; }],
+      [10.0, t => ['proc' + Math.floor(t * 30), Shop.processing((t - 10) * 400)], null, 'fade'],
+      [11.6, t => { const p = clamp((t - 11.6) / 0.8); return ['ok' + Math.round(p * 40), Shop.success(p)]; }, null, 'fade'],
+      [14.0, t => t < 15.6 ? ['m0', Shop.merchant(false)] : ['m1', Shop.merchant(true)], null, 'fade'],
+    ],
+    taps: [[2.7, P.card, -60], [4.4, P.add], [6.3, P.om], [7.3, P.cont], [9.6, P.payBtn]],
+    notif: [14.3, 15.5],
+    end: 17.5,
+    endHl: 'Faites-vous payer<br><em>avant de livrer.</em>',
+    sfx: { chime: [11.75], notif: [14.35], whoosh: [17.5], type: [7.9, 9.0, 11] },
+  },
+  image: {
+    dur: 21,
+    caps: [
+      [0.0, 3.0, 'Vos produits<br>sont <em>beaux</em>.'],
+      [3.0, 6.2, 'Votre page<br><em>ne le montre pas.</em>'],
+      [6.9, 10.5, 'Mêmes produits.<br><em>Une autre image.</em>'],
+      [10.5, 13.2, 'Des prix clairs.<br>Une commande en <em>2 clics</em>.'],
+      [13.2, 15.6, 'Payée en <em>Orange Money</em><br>ou Moov Money.'],
+    ],
+    scenes: [
+      [0.0, t => { const n = Math.floor(clamp((t - 1.2) / 4.6) * 7); return ['av' + n, Shop.avant(n)]; }],
+      [6.55, t => ['home', Shop.home()], t => -lerp(0, 220, ease((t - 7.4) / 2.2)), 'cut'],
+      [10.5, t => t < 12.4 ? ['p0', Shop.product(false)] : ['p1', Shop.product(true)]],
+      [13.2, t => t < 14.35 ? ['c0', Shop.checkout(null)] : ['c1', Shop.checkout('om')]],
+    ],
+    taps: [[10.2, [113, 250]], [12.2, P.add], [14.2, P.om]],
+    wipe: [6.2, 6.9],
+    end: 15.6,
+    endHl: 'Vos visuels, votre boutique<br><em>et le paiement mobile.</em>',
+    sfx: { chime: [], notif: [], whoosh: [6.3, 15.6], type: [] },
+  },
+}[V];
+
+// Légendes
+const capsEl = document.getElementById('caps');
+CONF.caps.forEach(c => { const d = document.createElement('div'); d.className = 'cap'; d.innerHTML = c[2]; capsEl.appendChild(d); });
+
+// Écran de fin
+document.getElementById('end').innerHTML = `
+  <div class="elogo">NE<i>X</i>OVIA</div><div class="sub">BOUTIQUE</div>
+  <div class="hl">${CONF.endHl}</div>
+  <ul><li><b>✓</b>Visuels produits professionnels</li><li><b>✓</b>Paiement Orange Money &amp; Moov</li><li><b>✓</b>Commandes suivies, zéro oubli</li></ul>
+  <div class="cta">Écrivez « BOUTIQUE »</div><div class="cta2">sur WhatsApp · Nexovia, Bamako</div>
+  <div class="foot">Boutique de démonstration conçue par Nexovia</div>`;
+const endParts = [...document.querySelectorAll('#end > *')];
+
+const L = [document.getElementById('L0'), document.getElementById('L1')];
+const keys = ['', ''];
+function setLayer(i, key, html) { if (keys[i] !== key) { L[i].innerHTML = '<div class="screen">' + html + '</div>'; keys[i] = key; } }
+
+window.render = function (t) {
+  // fond
+  document.getElementById('arcs').style.transform = `translateY(${Math.sin(t * .5) * 14}px)`;
+  // légendes
+  [...capsEl.children].forEach((d, i) => {
+    const [a, b] = CONF.caps[i];
+    const pin = ease((t - a) / .35), pout = ease((t - (b - .2)) / .2);
+    const o = t < a || t > b ? 0 : pin * (1 - pout);
+    d.style.opacity = o; d.style.transform = `translateY(${(1 - pin) * 34}px)`;
+  });
+  // téléphone
+  document.getElementById('phoneWrap').style.transform = `translateY(${Math.sin(t * 1.1) * 7}px)`;
+  // scènes
+  let idx = 0; CONF.scenes.forEach((s, i) => { if (t >= s[0]) idx = i; });
+  const sc = CONF.scenes[idx], local = t;
+  const [k, h] = sc[1](local); setLayer(1, k, h);
+  const scr = sc[2] ? sc[2](t) : 0;
+  const s1 = L[1].querySelector('.scroll'); if (s1) s1.style.transform = `translateY(${scr}px)`;
+  const tp = (t - sc[0]) / .32, mode = sc[3] || 'slide';
+  if (idx > 0 && tp < 1 && mode !== 'cut') {
+    const pv = CONF.scenes[idx - 1];
+    const [pk, ph] = pv[1](sc[0] - 0.01); setLayer(0, pk, ph);
+    const ps = L[0].querySelector('.scroll'); if (ps) ps.style.transform = `translateY(${pv[2] ? pv[2](sc[0]) : 0}px)`;
+    const p = ease(tp);
+    L[0].style.display = 'block';
+    if (mode === 'fade') { L[0].style.transform = ''; L[1].style.transform = ''; L[1].style.opacity = p; }
+    else { L[0].style.transform = `translateX(${-30 * p}%)`; L[1].style.transform = `translateX(${100 * (1 - p)}%)`; L[1].style.opacity = 1; L[1].style.boxShadow = '-10px 0 30px rgba(0,0,0,.12)'; }
+  } else { L[0].style.display = 'none'; L[1].style.transform = ''; L[1].style.opacity = 1; L[1].style.boxShadow = ''; }
+  // doigt
+  const tap = document.getElementById('tap'), ring = document.getElementById('ring');
+  tap.style.opacity = 0; ring.style.opacity = 0;
+  CONF.taps.forEach(([tt, [x, y]]) => {
+    const d = t - tt;
+    if (d > -.35 && d < .3) {
+      const o = d < 0 ? clamp((d + .35) / .2) : 1 - clamp((d - .12) / .18);
+      tap.style.opacity = o; tap.style.left = x + 'px'; tap.style.top = y + 'px';
+      tap.style.transform = `scale(${d > -.06 && d < .08 ? .8 : 1})`;
+    }
+    if (d >= 0 && d < .45) { const p = d / .45; ring.style.opacity = 1 - p; ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.style.transform = `scale(${1 + p * 1.6})`; }
+  });
+  // notification
+  const n = document.getElementById('notif');
+  if (CONF.notif) { const [a, b] = CONF.notif; const p = ease((t - a) / .4) * (1 - ease((t - b) / .35)); n.style.top = lerp(-140, 52, p) + 'px'; } else n.style.top = '-140px';
+  // balayage doré
+  const w = document.getElementById('wipe');
+  if (CONF.wipe) { const [a, b] = CONF.wipe; const p = clamp((t - a) / (b - a)); w.style.transform = `translateX(${lerp(-110, 110, ease(p))}%)`; } else w.style.display = 'none';
+  // fin
+  const e = document.getElementById('end'), pe = ease((t - CONF.end) / .45);
+  e.style.opacity = t < CONF.end ? 0 : pe;
+  endParts.forEach((el, i) => { const p = ease((t - CONF.end - .15 - i * .12) / .45); el.style.opacity = p; el.style.translate = `0 ${(1 - p) * 30}px`; });
+  if (t > CONF.end + 2.5) { const cta = e.querySelector('.cta'); const pulse = 1 + Math.max(0, Math.sin((t - CONF.end - 2.5) * 4)) * .035; cta.style.transform = `translateX(-50%) scale(${pulse})`; }
+};
+window.CONF = CONF;
+document.addEventListener('DOMContentLoaded', () => render(0));
+</script></body></html>
