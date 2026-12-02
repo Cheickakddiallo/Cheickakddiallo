@@ -1,0 +1,170 @@
+<title>Démo Boutique Sanu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+<script src="shop.js"></script>
+<style>
+/* VOICE everyday, sales demo shown to a merchant on a phone
+   IDEA the real shop in the prospect's hand, Nexovia frame around it
+   PICTURE the live, clickable phone
+   COLOUR navy #0e1838 ground, white ink, gold #d9b35e accent
+   TYPE Montserrat 800 + Inter
+   LAYOUT laptop: guide left, phone right; phone: the shop full screen with a thin top bar */
+:root{color-scheme:dark;--bg:#0e1838;--ink:#fff;--soft:#b9c1d9;--gold:#d9b35e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(110% 80% at 70% 40%,#1c2d63,#0e1838 60%,#08102a);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;max-width:1180px;margin:0 auto;padding:40px max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}
+.brand{font:500 22px Montserrat,sans-serif;letter-spacing:7px;color:#fff}
+.brand i{font-style:normal;color:var(--gold)}
+.brand small{display:block;font:700 12px Montserrat;letter-spacing:5px;color:var(--gold);margin-top:4px}
+h1{font:800 clamp(34px,4vw,48px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;margin:34px 0 14px}
+h1 span{color:var(--gold)}
+.lead{color:var(--soft);font-size:17px;max-width:46ch;margin:0 0 26px}
+ol{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;max-width:440px}
+ol li{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--soft);transition:.25s}
+ol li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font:700 14px Montserrat}
+ol li.on{background:rgba(217,179,94,.12);border-color:rgba(217,179,94,.5);color:#fff}
+ol li.on b{background:var(--gold);color:#0e1838}
+ol li.done b{background:#2f9e4a}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.reset{font:700 15px Inter;color:#0e1838;background:linear-gradient(180deg,#ecd08a,#c9a24f);border:0;border-radius:30px;padding:13px 24px;cursor:pointer}
+.note{font-size:13px;color:#7d87a6}
+/* téléphone */
+.phoneBox{position:relative}
+.phone{position:relative;width:418px;height:872px;border-radius:62px;background:#0d0d0f;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 2px #3a3a40;transform-origin:top center}
+.isl{position:absolute;left:50%;top:24px;width:118px;height:34px;margin-left:-59px;background:#000;border-radius:20px;z-index:20;pointer-events:none}
+#scr{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#faf6ef}
+#scr .screen{animation:in .28s ease-out;height:100%}
+#scr .scroll{bottom:0;overflow-y:auto;scrollbar-width:none;padding-bottom:110px}
+#scr .scroll::-webkit-scrollbar{display:none}
+#scr .card,#scr .btn,#scr .opt,#scr .input,#scr .back,#scr .hd2 .ic,#scr .pill{cursor:pointer}
+#scr .card:active,#scr .opt:active{transform:scale(.98)}
+.taphint{position:absolute;z-index:30;pointer-events:none;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 1.4s infinite}
+#notif{position:absolute;left:10px;right:10px;top:-140px;z-index:25;background:rgba(245,242,238,.97);border-radius:22px;padding:13px 14px;display:flex;gap:11px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Inter;color:#111;transition:top .45s cubic-bezier(.2,.9,.3,1.2)}
+#notif .ni{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#e3c27a,#9c7a34);color:#2b1a10;font:700 19px 'Playfair Display';display:grid;place-items:center;flex:none}
+#notif small{color:#666;font-size:11.5px;display:flex;justify-content:space-between}
+#notif b{display:block;font-size:14px;margin:2px 0}
+#notif span{font-size:13px;color:#333}
+.mbar{display:none}
+@keyframes in{from{opacity:.4;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#scr .screen,.taphint{animation:none}}
+@media (max-width:860px){
+  .wrap{display:block;padding:0}
+  .guide{display:none}
+  .mbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:#0e1838;font:600 13px Inter;color:var(--soft)}
+  .mbar .brand{font-size:14px;letter-spacing:3px;flex:none}
+  .mbar>span:nth-child(2){font-size:11.5px;text-align:center;line-height:1.3}
+  .mbar button{font:700 13px Inter;color:#0e1838;background:var(--gold);border:0;border-radius:20px;padding:8px 14px}
+  .phone{border-radius:0;padding:0;box-shadow:none;background:none;width:390px;height:844px;transform-origin:top left}
+  .isl{display:none}
+  #scr{border-radius:0}
+}
+</style>
+
+<div class="mbar"><span class="brand">NE<i>X</i>OVIA</span><span>Démo · aucun paiement réel</span><button id="reset2" type="button">Recommencer</button></div>
+<div class="wrap">
+  <section class="guide">
+    <div class="brand">NE<i>X</i>OVIA<small>BOUTIQUE</small></div>
+    <h1>Essayez la boutique <span>comme un client.</span></h1>
+    <p class="lead">Sanu Beauté est une boutique de démonstration créée par Nexovia. Commandez le coffret et payez en Orange Money ou Moov Money, puis voyez ce que reçoit le vendeur.</p>
+    <ol id="steps">
+      <li data-s="home"><b>1</b>Touchez le Coffret Sanu Éclat</li>
+      <li data-s="product"><b>2</b>Ajoutez-le au panier</li>
+      <li data-s="checkout"><b>3</b>Choisissez Orange Money ou Moov</li>
+      <li data-s="pay"><b>4</b>Entrez le numéro et payez</li>
+      <li data-s="success"><b>5</b>Voyez la commande côté vendeur</li>
+    </ol>
+    <div class="row"><button class="reset" id="reset" type="button">Recommencer la démo</button><span class="note">Démo : aucun paiement réel n'est effectué.</span></div>
+  </section>
+  <div class="phoneBox"><div class="phone" id="phone"><div class="isl"></div>
+    <div id="scr"></div>
+  </div></div>
+</div>
+
+<script>
+{
+const scr = document.getElementById('scr');
+const phone = document.getElementById('phone');
+const NOTIF = '<div id="notif"><span class="ni">S</span><div style="flex:1"><small><span>SANU BOUTIQUE</span><span>maintenant</span></small><b>Nouvelle commande payée 💰</b><span id="nt"></span></div></div>';
+const ORDER = ['home', 'product', 'checkout', 'pay', 'success'];
+let st = {}, timers = [];
+
+function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+function show(html, hint) {
+  scr.innerHTML = '<div class="screen">' + html + '</div>' + NOTIF;
+  if (hint) {
+    const el = scr.querySelector(hint);
+    if (el) {
+      const a = el.getBoundingClientRect(), b = scr.getBoundingClientRect(), k = b.width / 390;
+      const h = document.createElement('div'); h.className = 'taphint';
+      h.style.left = ((a.left - b.left + a.width / 2) / k) + 'px';
+      h.style.top = ((a.top - b.top + a.height / 2) / k) + 'px';
+      scr.appendChild(h);
+    }
+  }
+}
+function steps(s) {
+  const i = ORDER.indexOf(s === 'merchant' ? 'success' : s);
+  document.querySelectorAll('#steps li').forEach((li, j) => { li.className = j === i ? 'on' : (j < i || s === 'merchant' ? 'done' : ''); });
+}
+function go(s) {
+  st.screen = s; steps(s);
+  if (s === 'home') show(Shop.home(), '.card[data-p="box"]');
+  if (s === 'product') show(Shop.product(st.added), st.added ? null : '.sticky .btn');
+  if (s === 'checkout') show(Shop.checkout(st.method), st.method ? '.sticky .btn' : '.opt');
+  if (s === 'pay') renderPay();
+  if (s === 'processing') { const t0 = performance.now(); const spin = () => { if (st.screen !== 'processing') return; const sp = scr.querySelector('.spin'); if (sp) sp.style.transform = 'rotate(' + (performance.now() - t0) * .4 + 'deg)'; requestAnimationFrame(spin); }; show(Shop.processing(0)); spin(); later(() => go('success'), 2200); }
+  if (s === 'success') { show(Shop.success(1), '.btn.ghost'); const g = scr.querySelector('.btn.ghost'); if (g) g.textContent = 'Voir côté vendeur →'; }
+  if (s === 'merchant') {
+    show(Shop.merchant(false));
+    later(() => { const n = document.getElementById('notif'); if (n) { document.getElementById('nt').textContent = 'Aminata K. · 13 500 FCFA · ' + methodName(); n.style.top = '52px'; } }, 700);
+    later(() => { show(Shop.merchant(true)); const r = scr.querySelector('.mrow.new small'); if (r) r.textContent = 'Coffret Sanu Éclat · ' + methodName(); }, 3200);
+  }
+}
+function methodName() { return st.method === 'moov' ? 'Moov Money' : 'Orange Money'; }
+function renderPay() {
+  let html = Shop.pay(st.typed, false);
+  if (st.method === 'moov') html = html.replace(/background:#ff7900">OM/, 'background:#0066b3">M').replace(/Orange Money/g, 'Moov Money');
+  show(html, st.typed >= 11 ? '.sticky .btn' : '.input');
+}
+function typeNumber() {
+  if (st.typing || st.typed >= 11) return; st.typing = true;
+  const step = () => { st.typed++; renderPay(); if (st.typed < 11) later(step, 70); else st.typing = false; };
+  step();
+}
+function reset() { timers.forEach(clearTimeout); timers = []; st = { added: false, method: null, typed: 0 }; go('home'); }
+
+scr.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('.back') || (t.closest('.hd2 .ic'))) {
+    const back = { product: 'home', checkout: 'product', pay: 'checkout' }[st.screen]; if (back) { if (back === 'checkout') st.typed = 0; go(back); } return;
+  }
+  if (st.screen === 'home' && (t.closest('.card') || t.closest('.pill'))) return go('product');
+  if (st.screen === 'product' && t.closest('.sticky .btn')) { if (!st.added) { st.added = true; go('product'); later(() => go('checkout'), 650); } else go('checkout'); return; }
+  if (st.screen === 'checkout') {
+    const o = t.closest('.opt');
+    if (o) { const k = [...scr.querySelectorAll('.opt')].indexOf(o); st.method = ['om', 'moov', 'cash'][k]; if (st.method === 'cash') st.method = 'om'; return go('checkout'); }
+    if (t.closest('.sticky .btn') && st.method) return go('pay');
+  }
+  if (st.screen === 'pay') {
+    if (t.closest('.input')) return typeNumber();
+    if (t.closest('.sticky .btn') && st.typed >= 11) return go('processing');
+  }
+  if (st.screen === 'success' && t.closest('.btn.ghost')) return go('merchant');
+});
+
+function fit() {
+  const small = matchMedia('(max-width:860px)').matches;
+  if (small) { const bar = document.querySelector('.mbar').offsetHeight; const k = Math.min(window.innerWidth / 390, 1.4); const h = Math.max(560, (window.innerHeight - bar) / k); phone.style.height = h + 'px'; scr.style.height = h + 'px'; phone.style.transform = 'scale(' + k + ')'; phone.parentElement.style.height = h * k + 'px'; phone.parentElement.style.width = 390 * k + 'px'; }
+  else { phone.style.height = ''; scr.style.height = ''; const k = Math.min(1, (window.innerHeight - 40) / 872); phone.style.transform = 'scale(' + k + ')'; phone.parentElement.style.height = 872 * k + 'px'; phone.parentElement.style.width = 418 * k + 'px'; }
+}
+addEventListener('resize', fit);
+document.getElementById('reset').onclick = reset;
+document.getElementById('reset2').onclick = reset;
+document.addEventListener('DOMContentLoaded', () => { fit(); reset(); });
+if (document.readyState !== 'loading') { fit(); reset(); }
+}
+</script>
