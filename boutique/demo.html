@@ -51,8 +51,20 @@ ol li.done b{background:#2f9e4a}
 @keyframes in{from{opacity:.4;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){#scr .screen,.taphint{animation:none}}
+#scr .back{cursor:pointer}
+.trk-top{margin:4px 18px 10px;background:#2b1a10;color:#fff;border-radius:18px;padding:18px}
+.trk-top small{color:#e3c27a;font-weight:600}.trk-top b{display:block;font-size:21px;margin:4px 0}.trk-top span{font-size:12.5px;opacity:.75}
+.trk{margin:4px 18px 6px;background:#fff;border-radius:16px;padding:16px 16px 4px}
+.ts{display:flex;gap:14px;position:relative;padding-bottom:16px}
+.ts i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #cfc3b2;background:#fff;margin-top:2px;position:relative;z-index:1}
+.ts:not(:last-child)::before{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:#ece2d2}
+.ts.done i{background:#2f9e4a;border-color:#2f9e4a}.ts.done::before{background:#2f9e4a}
+.ts.cur i{border-color:#ff7900;box-shadow:0 0 0 5px rgba(255,121,0,.15)}
+.ts b{display:block;font-size:14.5px}.ts small{color:#8a735c;font-size:12.5px}
+.ts:not(.done):not(.cur) b{color:#a08a70}
+.trk-help{margin:12px 20px;color:#8a735c;font-size:12.5px;text-align:center}
 @media (max-width:860px){
-  .wrap{display:block;padding:0}
+  .wrap{display:block;padding:0;min-height:0}
   .guide{display:none}
   .mbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:#0e1838;font:600 13px Inter;color:var(--soft)}
   .mbar .brand{font-size:14px;letter-spacing:3px;flex:none}
@@ -69,13 +81,13 @@ ol li.done b{background:#2f9e4a}
   <section class="guide">
     <div class="brand">NE<i>X</i>OVIA<small>BOUTIQUE</small></div>
     <h1>Essayez la boutique <span>comme un client.</span></h1>
-    <p class="lead">Sanu Beauté est une boutique de démonstration créée par Nexovia. Commandez le coffret et payez en Orange Money ou Moov Money, puis voyez ce que reçoit le vendeur.</p>
+    <p class="lead">Sanu Beauté est une boutique de démonstration créée par Nexovia. Commandez le coffret, payez en Orange Money ou Moov Money, puis suivez votre commande jusqu'à la livraison.</p>
     <ol id="steps">
       <li data-s="home"><b>1</b>Touchez le Coffret Sanu Éclat</li>
       <li data-s="product"><b>2</b>Ajoutez-le au panier</li>
       <li data-s="checkout"><b>3</b>Choisissez Orange Money ou Moov</li>
       <li data-s="pay"><b>4</b>Entrez le numéro et payez</li>
-      <li data-s="success"><b>5</b>Voyez la commande côté vendeur</li>
+      <li data-s="success"><b>5</b>Suivez votre commande</li>
     </ol>
     <div class="row"><button class="reset" id="reset" type="button">Recommencer la démo</button><span class="note">Démo : aucun paiement réel n'est effectué.</span></div>
   </section>
@@ -88,7 +100,19 @@ ol li.done b{background:#2f9e4a}
 {
 const scr = document.getElementById('scr');
 const phone = document.getElementById('phone');
-const NOTIF = '<div id="notif"><span class="ni">S</span><div style="flex:1"><small><span>SANU BOUTIQUE</span><span>maintenant</span></small><b>Nouvelle commande payée 💰</b><span id="nt"></span></div></div>';
+const NOTIF = '';
+const TRACK = () => {
+  const m = methodName();
+  const stp = [['Commande payée', "Aujourd'hui · 10:42 · " + m, 'done'], ['En préparation', 'Sanu Beauté emballe votre coffret', 'cur'], ['En livraison', 'Le livreur vous appelle avant de passer', ''], ['Livrée', 'Prévue demain · Bamako, ACI 2000', '']];
+  return `<div class="sb"><span>9:41</span><span class="sbr"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div><div class="scroll">
+  <div class="hd2"><span class="ic back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><b>Ma commande</b><span></span></div>
+  <div class="trk-top"><small>Commande #SB-0142</small><b>Votre coffret arrive demain</b><span>Payée · 13 500 FCFA · ${m}</span></div>
+  <div class="trk">${stp.map(x => `<div class="ts ${x[2]}"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}</div>
+  <div class="line"><div class="mi">${Shop.packshot('box')}</div><div><b>Coffret Sanu Éclat</b><small>Quantité : 1</small></div><b>12 500</b></div>
+  <div class="box2"><div class="row"><span>Livraison</span><b>1 000</b></div><div class="row tot"><span>Total payé</span><b>13 500 FCFA</b></div></div>
+  <div class="trk-help">Une question ? Sanu Beauté vous répond sur WhatsApp.</div></div>
+  <div class="sticky"><button class="btn again">Continuer mes achats</button></div>`;
+};
 const ORDER = ['home', 'product', 'checkout', 'pay', 'success'];
 let st = {}, timers = [];
 
@@ -107,8 +131,8 @@ function show(html, hint) {
   }
 }
 function steps(s) {
-  const i = ORDER.indexOf(s === 'merchant' ? 'success' : s);
-  document.querySelectorAll('#steps li').forEach((li, j) => { li.className = j === i ? 'on' : (j < i || s === 'merchant' ? 'done' : ''); });
+  const i = ORDER.indexOf(s === 'track' ? 'success' : s);
+  document.querySelectorAll('#steps li').forEach((li, j) => { li.className = j === i && s !== 'track' ? 'on' : (j < i || s === 'track' ? 'done' : ''); });
 }
 function go(s) {
   st.screen = s; steps(s);
@@ -117,12 +141,8 @@ function go(s) {
   if (s === 'checkout') show(Shop.checkout(st.method), st.method ? '.sticky .btn' : '.opt');
   if (s === 'pay') renderPay();
   if (s === 'processing') { const t0 = performance.now(); const spin = () => { if (st.screen !== 'processing') return; const sp = scr.querySelector('.spin'); if (sp) sp.style.transform = 'rotate(' + (performance.now() - t0) * .4 + 'deg)'; requestAnimationFrame(spin); }; show(Shop.processing(0)); spin(); later(() => go('success'), 2200); }
-  if (s === 'success') { show(Shop.success(1), '.btn.ghost'); const g = scr.querySelector('.btn.ghost'); if (g) g.textContent = 'Voir côté vendeur →'; }
-  if (s === 'merchant') {
-    show(Shop.merchant(false));
-    later(() => { const n = document.getElementById('notif'); if (n) { document.getElementById('nt').textContent = 'Aminata K. · 13 500 FCFA · ' + methodName(); n.style.top = '52px'; } }, 700);
-    later(() => { show(Shop.merchant(true)); const r = scr.querySelector('.mrow.new small'); if (r) r.textContent = 'Coffret Sanu Éclat · ' + methodName(); }, 3200);
-  }
+  if (s === 'success') { show(Shop.success(1), '.btn.ghost'); const g = scr.querySelector('.btn.ghost'); if (g) g.textContent = 'Suivre ma commande →'; }
+  if (s === 'track') show(TRACK());
 }
 function methodName() { return st.method === 'moov' ? 'Moov Money' : 'Orange Money'; }
 function renderPay() {
@@ -140,7 +160,7 @@ function reset() { timers.forEach(clearTimeout); timers = []; st = { added: fals
 scr.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('.back') || (t.closest('.hd2 .ic'))) {
-    const back = { product: 'home', checkout: 'product', pay: 'checkout' }[st.screen]; if (back) { if (back === 'checkout') st.typed = 0; go(back); } return;
+    const back = { product: 'home', checkout: 'product', pay: 'checkout', track: 'success' }[st.screen]; if (back) { if (back === 'checkout') st.typed = 0; go(back); } return;
   }
   if (st.screen === 'home' && (t.closest('.card') || t.closest('.pill'))) return go('product');
   if (st.screen === 'product' && t.closest('.sticky .btn')) { if (!st.added) { st.added = true; go('product'); later(() => go('checkout'), 650); } else go('checkout'); return; }
@@ -153,7 +173,8 @@ scr.addEventListener('click', e => {
     if (t.closest('.input')) return typeNumber();
     if (t.closest('.sticky .btn') && st.typed >= 11) return go('processing');
   }
-  if (st.screen === 'success' && t.closest('.btn.ghost')) return go('merchant');
+  if (st.screen === 'success' && t.closest('.btn.ghost')) return go('track');
+  if (st.screen === 'track' && t.closest('.btn.again')) return reset();
 });
 
 function fit() {
