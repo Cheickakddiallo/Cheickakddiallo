@@ -15,7 +15,7 @@ Toutes les vidéos montrent une **boutique de démonstration** (« Sanu Beauté 
 ## Structure dans le Gestionnaire de publicités Meta
 
 - **Campagne** : Interactions → Messages → **WhatsApp**
-- **2 ensembles de publicités**, un par angle, à 5 000 FCFA par jour chacun, du lundi 7 au vendredi 11 décembre
+- **2 ensembles de publicités**, un par angle, à 5 000 FCFA par jour chacun, du jeudi 3 au lundi 7 décembre
   - A « Paiement » : vidéo A + affiche 1
   - B « Image » : vidéo B + affiche 2
 - **Ciblage** : Bamako + 15 km, 20-50 ans, aucun centre d'intérêt (c'est la créa qui fait le tri)
@@ -51,7 +51,7 @@ Titre : *Une boutique qui donne envie d'acheter*
 
 À noter chaque jour : le nombre de conversations, de contacts qualifiés, de démos fixées et l'angle d'origine (A ou B).
 
-## Règle de décision (samedi 12 décembre)
+## Règle de décision (mardi 8 décembre)
 
 | Résultat | Décision |
 |---|---|
@@ -63,7 +63,7 @@ Titre : *Une boutique qui donne envie d'acheter*
 
 Bon choix : l'intégration est unique pour Orange Money et Moov Money et prend moins de temps qu'une API par opérateur.
 **À vérifier avant de lancer les pubs** : compte marchand ouvert, Mali activé avec Orange Money et Moov, et frais par transaction (à répercuter dans le prix ou la maintenance).
-Si le compte n'est pas validé avant le 7 décembre, on lance quand même : la démo montre le parcours et on annonce un délai de mise en place honnête.
+Si le compte n'est pas validé pendant la campagne, on avance quand même : la démo montre le parcours et on annonce un délai de mise en place honnête.
 
 ## Modifier les créas
 
